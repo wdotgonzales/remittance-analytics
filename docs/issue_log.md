@@ -19,3 +19,9 @@ Transaction counts include duplicate rows (62,310 rows; customers has 6,000).
 - `failure_reason` is NULL for all completed and pending rows and filled for all failed rows. This is expected, so do not fill it.
 - Fixes are applied in the clean layer. The `raw` tables stay unchanged.
 - The `DD/MM` order was confirmed: 3,198 rows have a first part above 12, and none have a second part above 12.
+
+## Cleaning decisions
+
+- **Missing `channel` becomes `unknown`:** deleting those customers would lose their transactions, and guessing would invent data.
+- **Missing `email` stays empty:** none of the analysis needs it, and a placeholder could look like a real value.
+- **Blank `failure_reason` stays blank:** completed and pending transfers have not failed, so there is no reason to record.
